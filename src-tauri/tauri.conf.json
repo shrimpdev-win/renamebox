@@ -1,0 +1,64 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "RenameBox",
+  "version": "1.0.0",
+  "identifier": "com.renamebox.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1435",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "리네임박스",
+        "width": 1280,
+        "height": 800,
+        "minWidth": 640,
+        "minHeight": 400,
+        "decorations": false,
+        "center": true,
+        "visible": true,
+        "dragDropEnabled": true,
+        "backgroundColor": "#F3F3F3"
+      }
+    ],
+    "security": {
+      "capabilities": ["main-local"],
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost; object-src 'none'; base-uri 'none'; frame-src 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "msi"],
+    "publisher": "shrimpdev",
+    "copyright": "Copyright © 2026 shrimpdev",
+    "category": "Productivity",
+    "shortDescription": "Fast and safe bulk file renamer with real-time preview and one-click undo",
+    "longDescription": "RenameBox is a fast, modern Windows desktop utility for batch renaming photos, documents, videos, and design files with real-time before/after diff preview, automatic conflict resolution, and persistent one-click undo.",
+    "windows": {
+      "nsis": {
+        "installerIcon": "icons/icon.ico",
+        "uninstallerIcon": "icons/icon.ico",
+        "sidebarImage": "icons/nsis-sidebar.bmp",
+        "headerImage": "icons/nsis-header.bmp",
+        "installerHooks": "installer-hooks.nsh",
+        "languages": ["Korean", "English", "Japanese", "SimpChinese"],
+        "displayLanguageSelector": true
+      },
+      "wix": {
+        "language": ["ko-KR", "en-US", "ja-JP", "zh-CN"],
+        "bannerPath": "icons/wix-banner.bmp",
+        "dialogImagePath": "icons/wix-dialog.bmp"
+      }
+    },
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ]
+  }
+}

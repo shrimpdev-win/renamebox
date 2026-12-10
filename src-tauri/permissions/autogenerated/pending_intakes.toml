@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-pending-intakes"
+description = "Enables the pending_intakes command without any pre-configured scope."
+commands.allow = ["pending_intakes"]
+
+[[permission]]
+identifier = "deny-pending-intakes"
+description = "Denies the pending_intakes command without any pre-configured scope."
+commands.deny = ["pending_intakes"]

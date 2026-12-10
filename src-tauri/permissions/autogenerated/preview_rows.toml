@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-preview-rows"
+description = "Enables the preview_rows command without any pre-configured scope."
+commands.allow = ["preview_rows"]
+
+[[permission]]
+identifier = "deny-preview-rows"
+description = "Denies the preview_rows command without any pre-configured scope."
+commands.deny = ["preview_rows"]

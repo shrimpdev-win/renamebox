@@ -1,0 +1,119 @@
+.br-main .br-table {
+  --br-columns: 26px 36px minmax(90px, 1fr) minmax(90px, 1fr) 80px 28px;
+}
+.app-status-filter {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+.app-status-filter:hover,
+.app-status-filter[aria-pressed='true'] {
+  background: var(--pb-color-row-selected);
+}
+.br-commandbar {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.app-recovery {
+  padding: 6px 10px;
+  overflow: auto;
+  max-height: 32%;
+  background-color: var(--br-warn-bg);
+  border-block: 1px solid var(--br-warn-stroke);
+}
+.app-recovery ul {
+  margin-block: 4px;
+  padding-inline-start: 20px;
+  overflow-wrap: anywhere;
+}
+.app-recovery .br-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-block-start: 4px;
+}
+.br-main .br-banner-slot {
+  max-height: 32%;
+  overflow: auto;
+  white-space: pre-line;
+}
+.app-regex-toggle,
+.app-regex-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.app-regex-intro,
+.app-regex-examples,
+.app-regex-heading h3,
+.app-regex-fields dd,
+.app-regex-result {
+  margin: 0;
+}
+.app-regex-intro,
+.app-regex-fields dt {
+  color: var(--pb-color-text-secondary);
+}
+.app-regex-examples {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+}
+.app-regex-example {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--pb-color-card-stroke);
+  border-radius: var(--pb-radius-control);
+  background: var(--pb-color-card);
+}
+.app-regex-heading h3,
+.app-regex-symbols caption {
+  font-size: inherit;
+  font-weight: var(--pb-font-weight-strong);
+}
+.app-regex-fields {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2px 12px;
+  margin: 0;
+}
+.app-regex-example code,
+.app-regex-example samp {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.app-regex-result {
+  padding-block-start: 6px;
+  border-top: 1px solid var(--pb-color-divider);
+}
+.app-regex-symbols {
+  border-collapse: collapse;
+  text-align: start;
+}
+.app-regex-symbols caption {
+  padding-block: 6px;
+  text-align: start;
+}
+.app-regex-symbols th,
+.app-regex-symbols td {
+  padding: 4px 8px;
+  border-top: 1px solid var(--pb-color-divider);
+  text-align: start;
+}
+.app-regex-symbols th {
+  white-space: nowrap;
+}
+@media (max-width: 820px) {
+  .br-main .br-table {
+    --br-columns: 22px 28px minmax(80px, 1fr) minmax(80px, 1fr) 62px 25px;
+  }
+}

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-recover-batch"
+description = "Enables the recover_batch command without any pre-configured scope."
+commands.allow = ["recover_batch"]
+
+[[permission]]
+identifier = "deny-recover-batch"
+description = "Denies the recover_batch command without any pre-configured scope."
+commands.deny = ["recover_batch"]

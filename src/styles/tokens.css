@@ -1,0 +1,452 @@
+/*
+ * RenameBox design tokens: the PromptBox Fluent 2 set (--pb-*) plus the
+ * renamer's own colours (--br-*: diff, row states, run feedback).
+ * Density: 12px UI text, 28px controls and rows, 4px radii, hairline borders.
+ *
+ * Theme switch: <html data-theme="light|dark">; without the attribute the theme
+ * follows prefers-color-scheme. Every text/background pair used by the kit
+ * reaches 4.5:1 in both themes (disabled text is exempt, as in WCAG 1.4.3).
+ */
+
+/* Theme-independent tokens. */
+:root {
+  /* Type */
+  --pb-font-family: 'Segoe UI Variable Text', 'Segoe UI', 'Malgun Gothic', system-ui, sans-serif;
+  --pb-font-family-code: 'Cascadia Mono', 'Cascadia Code', Consolas, 'Malgun Gothic', monospace;
+  --pb-font-weight-regular: 400;
+  --pb-font-weight-strong: 600;
+
+  --pb-font-size-caption: 11px;
+  --pb-line-height-caption: 14px;
+  --pb-font-size-body: 12px;
+  --pb-line-height-body: 16px;
+  --pb-font-size-subtitle: 14px;
+  --pb-line-height-subtitle: 20px;
+  --pb-font-size-title: 15px;
+  --pb-line-height-title: 20px;
+  --pb-font-size-code: 11.5px;
+  --pb-line-height-code: 18px;
+
+  /* `font` shorthands: font: var(--pb-font-body); */
+  --pb-font-caption: var(--pb-font-weight-regular) var(--pb-font-size-caption)/var(--pb-line-height-caption) var(--pb-font-family);
+  --pb-font-body: var(--pb-font-weight-regular) var(--pb-font-size-body)/var(--pb-line-height-body) var(--pb-font-family);
+  --pb-font-body-strong: var(--pb-font-weight-strong) var(--pb-font-size-body)/var(--pb-line-height-body) var(--pb-font-family);
+  /* Dialog titles. */
+  --pb-font-subtitle: var(--pb-font-weight-strong) var(--pb-font-size-subtitle)/var(--pb-line-height-subtitle) var(--pb-font-family);
+  /* Reading-pane heading; there are no hero headings in v2. */
+  --pb-font-title: var(--pb-font-weight-strong) var(--pb-font-size-title)/var(--pb-line-height-title) var(--pb-font-family);
+  --pb-font-code: var(--pb-font-weight-regular) var(--pb-font-size-code)/var(--pb-line-height-code) var(--pb-font-family-code);
+
+  /* Shape and density */
+  --pb-radius-control: 4px;
+  --pb-radius-card: 4px;
+  --pb-radius-overlay: 6px;
+  --pb-control-height: 28px;
+  --pb-control-height-sm: 22px;
+  --pb-compact-target-size: 26px;
+  --pb-row-height: 28px;
+  --pb-nav-row-height: 26px;
+  --pb-focus-width: 2px;
+
+  /* Motion (short: desktop UI never waits on an animation) */
+  --pb-duration-faster: 83ms;
+  --pb-duration-fast: 120ms;
+  --pb-duration-normal: 167ms;
+  --pb-ease-decelerate: cubic-bezier(0.1, 0.9, 0.2, 1);
+  --pb-ease-standard: cubic-bezier(0.33, 0, 0.67, 1);
+
+  /* Stacking */
+  --pb-z-dialog: 1000;
+  --pb-z-menu: 1100;
+}
+
+/* Light theme (default). */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --pb-color-window: #F3F3F3; /* title bar, nav pane, status bar */
+  --pb-color-mica: #F3F3F3;
+  --pb-color-layer: #F9F9F9; /* command bar */
+  --pb-color-layer-stroke: #E5E5E5;
+  --pb-color-card: #FFFFFF; /* table, inputs, boxes */
+  --pb-color-card-secondary: #FAFAFA; /* reading pane */
+  --pb-color-card-stroke: #EBEBEB;
+  --pb-color-divider: #E5E5E5;
+  --pb-color-header: #FFFFFF; /* table header row */
+  --pb-color-row-divider: transparent;
+
+  /* Selection and subtle fills */
+  --pb-color-nav-selected: #E0E0E0;
+  --pb-color-list-selected: #F0F0F0;
+  --pb-color-row-hover: #F0F0F0;
+  --pb-color-row-selected: #CCE4F7;
+  --pb-color-row-selected-stroke: #99C9EF;
+  --pb-color-row-selected-inactive: #E1ECF6;
+  --pb-color-subtle-hover: rgba(0, 0, 0, 0.055);
+  --pb-color-subtle-pressed: rgba(0, 0, 0, 0.035);
+
+  /* Controls (buttons, select) */
+  --pb-color-control-fill: #FFFFFF;
+  --pb-color-control-fill-hover: #F6F6F6;
+  --pb-color-control-fill-pressed: #F0F0F0;
+  --pb-color-control-fill-disabled: #F5F5F5;
+  --pb-color-control-stroke: #E0E0E0;
+  --pb-color-control-stroke-top: #E0E0E0;
+  --pb-color-control-stroke-bottom: #CCCCCC;
+  --pb-color-control-strong-stroke: #8A8A8A;
+  --pb-color-control-strong-stroke-disabled: rgba(0, 0, 0, 0.2169);
+
+  /* Text inputs */
+  --pb-color-input-fill: #FFFFFF;
+  --pb-color-input-fill-hover: #FDFDFD;
+  --pb-color-input-fill-focus: #FFFFFF;
+  --pb-color-input-fill-disabled: #F5F5F5;
+  --pb-color-input-stroke: #E0E0E0;
+  --pb-color-input-stroke-bottom: #8A8A8A;
+  --pb-color-input-focus: #005FB8; /* 2px underline */
+
+  /* Text */
+  --pb-color-text-primary: #1A1A1A;
+  --pb-color-text-secondary: #5D5D5D;
+  --pb-color-text-tertiary: #3B3B3B;
+  --pb-color-text-disabled: rgba(0, 0, 0, 0.3614);
+
+  /* Accent */
+  --pb-color-accent: #005FB8;
+  --pb-color-accent-hover: #1A6FBF;
+  --pb-color-accent-pressed: #3383C8;
+  --pb-color-accent-disabled: rgba(0, 0, 0, 0.2169);
+  --pb-color-accent-stroke: rgba(0, 0, 0, 0.1);
+  --pb-color-on-accent: #FFFFFF;
+  --pb-color-on-accent-disabled: #FFFFFF;
+  --pb-color-accent-text: #003E92;
+  --pb-color-accent-tint: #E6F0FA;
+  --pb-color-on-accent-divider: rgba(255, 255, 255, 0.35);
+
+  /* Status: foreground (icons, critical text) and background */
+  --pb-color-success: #0F7B0F;
+  --pb-color-success-bg: #DFF6DD;
+  --pb-color-caution: #9D5D00;
+  --pb-color-caution-bg: #FFF4CE;
+  --pb-color-critical: #C42B1C;
+  --pb-color-critical-bg: #FDE7E9;
+  --pb-color-informational: #005FB8;
+  --pb-color-informational-bg: #F6F6F6;
+
+  /* Destructive solid buttons (Dialog primary with danger) */
+  --pb-color-critical-solid: #C42B1C;
+  --pb-color-critical-solid-hover: rgba(196, 43, 28, 0.9);
+  --pb-color-critical-solid-pressed: rgba(196, 43, 28, 0.8);
+  --pb-color-on-critical: #FFFFFF;
+
+  /* Badges */
+  --pb-color-tag-fill: #E9E9E9;
+  --pb-color-tag-stroke: transparent;
+  --pb-color-tag-text: #3B3B3B;
+  --pb-color-kbd-fill: #FFFFFF;
+  --pb-color-kbd-stroke: #E0E0E0;
+
+  /* Toggle switch (off state; on state uses the accent) */
+  --pb-color-switch-off-fill: rgba(0, 0, 0, 0.0241);
+  --pb-color-switch-off-fill-hover: rgba(0, 0, 0, 0.0578);
+  --pb-color-switch-off-fill-pressed: rgba(0, 0, 0, 0.0924);
+  --pb-color-switch-off-knob: rgba(0, 0, 0, 0.6063);
+
+  /* Overlays */
+  --pb-color-flyout: #FFFFFF;
+  --pb-color-flyout-stroke: #E0E0E0;
+  --pb-color-dialog: #FFFFFF;
+  --pb-color-dialog-footer: #F3F3F3;
+  --pb-color-dialog-stroke: #D0D0D0;
+  --pb-color-smoke: rgba(0, 0, 0, 0.25);
+
+  /* Title-bar close caption button */
+  --pb-color-caption-close-hover: #C42B1C;
+  --pb-color-caption-close-pressed: rgba(196, 43, 28, 0.9);
+  --pb-color-on-caption-close: #FFFFFF;
+
+  /* Scrollbars */
+  --pb-color-scrollbar-thumb: rgba(0, 0, 0, 0.38);
+
+  /* Focus stroke: 2px outer + 1px inner gap */
+  --pb-color-focus-outer: #000000;
+  --pb-color-focus-inner: rgba(255, 255, 255, 0.7);
+
+  /* Elevation */
+  --pb-shadow-card: none;
+  --pb-shadow-flyout: 0 8px 24px rgba(0, 0, 0, 0.14);
+  --pb-shadow-dialog: 0 16px 40px rgba(0, 0, 0, 0.18), 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  /* RenameBox: diff, row states, run feedback */
+  --br-add: #0B5A0B;
+  --br-add-bg: #DFF6DD;
+  --br-del: #A4262C;
+  --br-del-bg: #FDE7E9;
+  --br-error: #A4262C;
+  --br-error-bg: #FDE7E9;
+  --br-error-row: #FEF4F4;
+  --br-warn: #7A4A00;
+  --br-warn-bg: #FFF4CE;
+  --br-auto: #003E92;
+  --br-auto-bg: #E6F0FA;
+  --br-info-bg: #EEF5FC;
+  --br-info-stroke: #B5D3F0;
+  --br-done: #0B5A0B;
+  --br-done-bg: #E9F5E9;
+  --br-done-stroke: #A9D6A9;
+  --br-warn-stroke: #C99A3A;
+  --br-error-stroke: #D98A90;
+}
+
+/* Dark theme: explicit. Keep this block identical to the media-query block below. */
+:root[data-theme="dark"],
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --pb-color-window: #202020;
+  --pb-color-mica: #202020;
+  --pb-color-layer: #2B2B2B;
+  --pb-color-layer-stroke: #383838;
+  --pb-color-card: #1B1B1B;
+  --pb-color-card-secondary: #252525;
+  --pb-color-card-stroke: #383838;
+  --pb-color-divider: #383838;
+  --pb-color-header: #232323;
+  --pb-color-row-divider: #262626;
+
+  --pb-color-nav-selected: rgba(255, 255, 255, 0.08);
+  --pb-color-list-selected: rgba(255, 255, 255, 0.06);
+  --pb-color-row-hover: rgba(255, 255, 255, 0.05);
+  --pb-color-row-selected: #0F3A55;
+  --pb-color-row-selected-stroke: #2F7DB0;
+  --pb-color-row-selected-inactive: #163449;
+  --pb-color-subtle-hover: rgba(255, 255, 255, 0.06);
+  --pb-color-subtle-pressed: rgba(255, 255, 255, 0.04);
+
+  --pb-color-control-fill: #2D2D2D;
+  --pb-color-control-fill-hover: #333333;
+  --pb-color-control-fill-pressed: #292929;
+  --pb-color-control-fill-disabled: #262626;
+  --pb-color-control-stroke: #3F3F3F;
+  --pb-color-control-stroke-top: #454545;
+  --pb-color-control-stroke-bottom: #3A3A3A;
+  --pb-color-control-strong-stroke: #8A8A8A;
+  --pb-color-control-strong-stroke-disabled: rgba(255, 255, 255, 0.1581);
+
+  --pb-color-input-fill: #1B1B1B;
+  --pb-color-input-fill-hover: #1F1F1F;
+  --pb-color-input-fill-focus: #1B1B1B;
+  --pb-color-input-fill-disabled: #262626;
+  --pb-color-input-stroke: #3F3F3F;
+  --pb-color-input-stroke-bottom: #8A8A8A;
+  --pb-color-input-focus: #4CC2FF;
+
+  --pb-color-text-primary: #F3F3F3;
+  --pb-color-text-secondary: #BDBDBD;
+  --pb-color-text-tertiary: #D6D6D6;
+  --pb-color-text-disabled: rgba(255, 255, 255, 0.3628);
+
+  --pb-color-accent: #4CC2FF;
+  --pb-color-accent-hover: rgba(76, 194, 255, 0.9);
+  --pb-color-accent-pressed: rgba(76, 194, 255, 0.8);
+  --pb-color-accent-disabled: rgba(255, 255, 255, 0.1581);
+  --pb-color-accent-stroke: rgba(0, 0, 0, 0.14);
+  --pb-color-on-accent: #00243A;
+  --pb-color-on-accent-disabled: rgba(255, 255, 255, 0.5302);
+  --pb-color-accent-text: #7CCBFF;
+  --pb-color-accent-tint: rgba(76, 194, 255, 0.14);
+  --pb-color-on-accent-divider: rgba(0, 36, 58, 0.35);
+
+  --pb-color-success: #6CCB5F;
+  --pb-color-success-bg: #393D1B;
+  --pb-color-caution: #FCE100;
+  --pb-color-caution-bg: #433519;
+  --pb-color-critical: #FF99A4;
+  --pb-color-critical-bg: #442726;
+  --pb-color-informational: #4CC2FF;
+  --pb-color-informational-bg: #2B2B2B;
+
+  --pb-color-critical-solid: #FF99A4;
+  --pb-color-critical-solid-hover: rgba(255, 153, 164, 0.9);
+  --pb-color-critical-solid-pressed: rgba(255, 153, 164, 0.8);
+  --pb-color-on-critical: #000000;
+
+  --pb-color-tag-fill: #333333;
+  --pb-color-tag-stroke: transparent;
+  --pb-color-tag-text: #D6D6D6;
+  --pb-color-kbd-fill: #2D2D2D;
+  --pb-color-kbd-stroke: #454545;
+
+  --pb-color-switch-off-fill: rgba(0, 0, 0, 0.1);
+  --pb-color-switch-off-fill-hover: rgba(255, 255, 255, 0.0419);
+  --pb-color-switch-off-fill-pressed: rgba(255, 255, 255, 0.0698);
+  --pb-color-switch-off-knob: rgba(255, 255, 255, 0.786);
+
+  --pb-color-flyout: #2C2C2C;
+  --pb-color-flyout-stroke: #3F3F3F;
+  --pb-color-dialog: #2B2B2B;
+  --pb-color-dialog-footer: #202020;
+  --pb-color-dialog-stroke: #454545;
+  --pb-color-smoke: rgba(0, 0, 0, 0.4);
+
+  --pb-color-caption-close-hover: #C42B1C;
+  --pb-color-caption-close-pressed: rgba(196, 43, 28, 0.9);
+  --pb-color-on-caption-close: #FFFFFF;
+
+  --pb-color-scrollbar-thumb: rgba(255, 255, 255, 0.4);
+
+  --pb-color-focus-outer: #FFFFFF;
+  --pb-color-focus-inner: rgba(0, 0, 0, 0.7);
+
+  --pb-shadow-card: none;
+  --pb-shadow-flyout: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --pb-shadow-dialog: 0 16px 40px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.4);
+
+  /* RenameBox: diff, row states, run feedback */
+  --br-add: #A5E69A;
+  --br-add-bg: #21391E;
+  --br-del: #FFB3BA;
+  --br-del-bg: #482628;
+  --br-error: #FF99A4;
+  --br-error-bg: #442726;
+  --br-error-row: #2E1F20;
+  --br-warn: #FCE100;
+  --br-warn-bg: #433519;
+  --br-auto: #7CCBFF;
+  --br-auto-bg: #12354A;
+  --br-info-bg: #1B2E3B;
+  --br-info-stroke: #2F5F80;
+  --br-done: #A5E69A;
+  --br-done-bg: #1F3020;
+  --br-done-stroke: #3C6339;
+  --br-warn-stroke: #7A6526;
+  --br-error-stroke: #7C4A4E;
+}
+
+/* Dark theme: follow the OS when <html> has no data-theme="light". Same values as above. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --pb-color-window: #202020;
+    --pb-color-mica: #202020;
+    --pb-color-layer: #2B2B2B;
+    --pb-color-layer-stroke: #383838;
+    --pb-color-card: #1B1B1B;
+    --pb-color-card-secondary: #252525;
+    --pb-color-card-stroke: #383838;
+    --pb-color-divider: #383838;
+    --pb-color-header: #232323;
+    --pb-color-row-divider: #262626;
+
+    --pb-color-nav-selected: rgba(255, 255, 255, 0.08);
+    --pb-color-list-selected: rgba(255, 255, 255, 0.06);
+    --pb-color-row-hover: rgba(255, 255, 255, 0.05);
+    --pb-color-row-selected: #0F3A55;
+    --pb-color-row-selected-stroke: #2F7DB0;
+    --pb-color-row-selected-inactive: #163449;
+    --pb-color-subtle-hover: rgba(255, 255, 255, 0.06);
+    --pb-color-subtle-pressed: rgba(255, 255, 255, 0.04);
+
+    --pb-color-control-fill: #2D2D2D;
+    --pb-color-control-fill-hover: #333333;
+    --pb-color-control-fill-pressed: #292929;
+    --pb-color-control-fill-disabled: #262626;
+    --pb-color-control-stroke: #3F3F3F;
+    --pb-color-control-stroke-top: #454545;
+    --pb-color-control-stroke-bottom: #3A3A3A;
+    --pb-color-control-strong-stroke: #8A8A8A;
+    --pb-color-control-strong-stroke-disabled: rgba(255, 255, 255, 0.1581);
+
+    --pb-color-input-fill: #1B1B1B;
+    --pb-color-input-fill-hover: #1F1F1F;
+    --pb-color-input-fill-focus: #1B1B1B;
+    --pb-color-input-fill-disabled: #262626;
+    --pb-color-input-stroke: #3F3F3F;
+    --pb-color-input-stroke-bottom: #8A8A8A;
+    --pb-color-input-focus: #4CC2FF;
+
+    --pb-color-text-primary: #F3F3F3;
+    --pb-color-text-secondary: #BDBDBD;
+    --pb-color-text-tertiary: #D6D6D6;
+    --pb-color-text-disabled: rgba(255, 255, 255, 0.3628);
+
+    --pb-color-accent: #4CC2FF;
+    --pb-color-accent-hover: rgba(76, 194, 255, 0.9);
+    --pb-color-accent-pressed: rgba(76, 194, 255, 0.8);
+    --pb-color-accent-disabled: rgba(255, 255, 255, 0.1581);
+    --pb-color-accent-stroke: rgba(0, 0, 0, 0.14);
+    --pb-color-on-accent: #00243A;
+    --pb-color-on-accent-disabled: rgba(255, 255, 255, 0.5302);
+    --pb-color-accent-text: #7CCBFF;
+    --pb-color-accent-tint: rgba(76, 194, 255, 0.14);
+    --pb-color-on-accent-divider: rgba(0, 36, 58, 0.35);
+
+    --pb-color-success: #6CCB5F;
+    --pb-color-success-bg: #393D1B;
+    --pb-color-caution: #FCE100;
+    --pb-color-caution-bg: #433519;
+    --pb-color-critical: #FF99A4;
+    --pb-color-critical-bg: #442726;
+    --pb-color-informational: #4CC2FF;
+    --pb-color-informational-bg: #2B2B2B;
+
+    --pb-color-critical-solid: #FF99A4;
+    --pb-color-critical-solid-hover: rgba(255, 153, 164, 0.9);
+    --pb-color-critical-solid-pressed: rgba(255, 153, 164, 0.8);
+    --pb-color-on-critical: #000000;
+
+    --pb-color-tag-fill: #333333;
+    --pb-color-tag-stroke: transparent;
+    --pb-color-tag-text: #D6D6D6;
+    --pb-color-kbd-fill: #2D2D2D;
+    --pb-color-kbd-stroke: #454545;
+
+    --pb-color-switch-off-fill: rgba(0, 0, 0, 0.1);
+    --pb-color-switch-off-fill-hover: rgba(255, 255, 255, 0.0419);
+    --pb-color-switch-off-fill-pressed: rgba(255, 255, 255, 0.0698);
+    --pb-color-switch-off-knob: rgba(255, 255, 255, 0.786);
+
+    --pb-color-flyout: #2C2C2C;
+    --pb-color-flyout-stroke: #3F3F3F;
+    --pb-color-dialog: #2B2B2B;
+    --pb-color-dialog-footer: #202020;
+    --pb-color-dialog-stroke: #454545;
+    --pb-color-smoke: rgba(0, 0, 0, 0.4);
+
+    --pb-color-caption-close-hover: #C42B1C;
+    --pb-color-caption-close-pressed: rgba(196, 43, 28, 0.9);
+    --pb-color-on-caption-close: #FFFFFF;
+
+    --pb-color-scrollbar-thumb: rgba(255, 255, 255, 0.4);
+
+    --pb-color-focus-outer: #FFFFFF;
+    --pb-color-focus-inner: rgba(0, 0, 0, 0.7);
+
+    --pb-shadow-card: none;
+    --pb-shadow-flyout: 0 8px 24px rgba(0, 0, 0, 0.5);
+    --pb-shadow-dialog: 0 16px 40px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.4);
+
+    /* RenameBox: diff, row states, run feedback */
+    --br-add: #A5E69A;
+    --br-add-bg: #21391E;
+    --br-del: #FFB3BA;
+    --br-del-bg: #482628;
+    --br-error: #FF99A4;
+    --br-error-bg: #442726;
+    --br-error-row: #2E1F20;
+    --br-warn: #FCE100;
+    --br-warn-bg: #433519;
+    --br-auto: #7CCBFF;
+    --br-auto-bg: #12354A;
+    --br-info-bg: #1B2E3B;
+    --br-info-stroke: #2F5F80;
+    --br-done: #A5E69A;
+    --br-done-bg: #1F3020;
+    --br-done-stroke: #3C6339;
+    --br-warn-stroke: #7A6526;
+    --br-error-stroke: #7C4A4E;
+  }
+}
